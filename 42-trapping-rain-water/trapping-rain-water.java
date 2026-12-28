@@ -1,26 +1,28 @@
 class Solution {
-    public int trap(int[] nums) {
-        int start=0,end=nums.length-1;
-        int water=0;
-        int lpos=0;
-        int rpos=0;
-        while(start<=end){
-            if(nums[start]<nums[end]){
-                if(nums[start]>lpos){
-                    lpos=nums[start];
+    public int trap(int[] height) {
+        int s=0;
+        int e=height.length-1;
+        int ltop=0;
+        int rtop=0;
+        int ans=0;
+        while(s<e){
+            if(height[s]<height[e]){
+                if(height[s]>ltop){
+                    ltop=height[s];
                 }else{
-                    water+=lpos-nums[start];
+                    ans+=ltop-height[s];
                 }
-                start++;
+                s++;
             }else{
-                if(nums[end]>rpos){
-                    rpos=nums[end];
+                if(height[e]>rtop){
+                    rtop=height[e];
                 }else{
-                    water+=rpos-nums[end];
+                    ans+=rtop-height[e];
                 }
-                end--;
+                e--;
             }
+            
         }
-        return water;
+        return ans;
     }
 }
